@@ -1,7 +1,7 @@
 '''Endpoints of intervals of the benefit b written as decimals, in exact rational arithmetic.
 
 An endpoint is exact when the decimal terminates after at most 4 digits, or when the decimal repeats with at
-most 6 repeating digits. The repeating digits carry an overline, for example 5/3 = 1.\\overline{6}. Every other
+most 6 repeating digits. An overline is placed over the repeating digits, for example 5/3 = 1.\\overline{6}. Every other
 endpoint is rounded inward, a lower endpoint up and an upper endpoint down.
 '''
 
@@ -53,7 +53,7 @@ def dec_tex(x, side, digits=4):
 
 
 def dec_interval(lo, hi):
-  '''Both endpoints of the interval lo < b < hi as TeX strings, and the number of digits of a rounded endpoint.
+  '''The two endpoints of the interval lo < b < hi as TeX strings, and the number of digits of a rounded endpoint.
 
   A rounded endpoint has 4 digits, or more digits when the interval is narrower than 0.0001.
   '''

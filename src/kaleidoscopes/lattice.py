@@ -1,8 +1,8 @@
 '''The deterministic rule on the square lattice Z^2 and on the lattice Z^d, in exact integer arithmetic.
 
 A cooperator with k cooperating neighbors earns w + k. A defector with k cooperating neighbors earns b k. In
-every generation, every individual adopts the strategy of the highest earner in the closed neighborhood, which
-is the individual and the neighbors. On Z^2, an individual has eight neighbors. On Z^d, two individuals at
+every generation, every individual adopts the strategy of the highest earner in the closed neighborhood. The
+closed neighborhood of an individual consists of the individual and the neighbors. On Z^2, an individual has eight neighbors. On Z^d, two individuals at
 distinct points are neighbors if every coordinate differs by at most one, so an individual has 3^d - 1
 neighbors. The payoffs are multiplied by the common denominator of b and w, so every comparison is a
 comparison of integers.
@@ -24,8 +24,8 @@ def _shifted(P, H, W):
 def step(C, b, w=1):
   '''One generation of the rule on a window of Z^2 surrounded by cooperators.
 
-  C is a boolean array with True for a cooperator. Returns the next array. Raises an error when the best
-  cooperator and the best defector of a closed neighborhood earn the same payoff.
+  C is a boolean array with True for a cooperator. The value is the next array. A ValueError is raised when the
+  best cooperator and the best defector of a closed neighborhood earn the same payoff.
   '''
   b, w = Fraction(b), Fraction(w)
   L = lcm(b.denominator, w.denominator)
@@ -44,9 +44,9 @@ def step(C, b, w=1):
 def square_trajectory(defectors, b, T, w=1):
   '''The deterministic trajectory on Z^2 from the initial defectors at the points (x, y) of defectors.
 
-  Returns the list of the boolean cooperator arrays of generations 0 to T. Array entry [c + y, c + x] is the
+  The value is the list of the boolean cooperator arrays of generations 0 to T. Array entry [c + y, c + x] is the
   individual at (x, y), for -c <= y <= c and -c <= x <= c + 1 with c = T + 3. The window is large enough when
-  no defector reaches the edge of the window, which is asserted.
+  no defector reaches the edge of the window. The condition on the edge is asserted.
   '''
   c = T + 3
   C = np.ones((2 * c + 1, 2 * c + 2), bool)

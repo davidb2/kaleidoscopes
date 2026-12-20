@@ -8,8 +8,8 @@ of y. We sample the choice by the Gumbel-max method. Individual x chooses the me
 beta pi(y) + g, where g = -log(-log(1 - U)) is a standard Gumbel variable from a uniform variable U in [0, 1)
 drawn for the pair (x, y).
 
-A state is a boolean array with True for a cooperator. A trajectory of T generations starts from one defector at
-the origin. The window of the trajectory is the square [-(T + 2), T + 2]^2 with the origin at the center. In every
+A state is a boolean array with True for a cooperator. A trajectory of T generations has one defector at
+the origin in generation 0. The window of the trajectory is the square [-(T + 2), T + 2]^2 with the origin at the center. In every
 generation, we draw the uniform variables of the whole window. In generation t, every defector of the previous
 state is in R_{t-1} = [-(t - 1), t - 1]^2. An individual outside R_t has only cooperators in the closed
 neighborhood and adopts C. The choice of an individual of R_t depends only on the strategies of R_{t+2}. We
@@ -124,7 +124,7 @@ def adoption_probability(P, N, S, beta):
 def deviation_means(b, betas, T, w=1):
   '''The numbers mu_0, ..., mu_{T-1} for every beta of betas.
 
-  The deterministic trajectory s_0, s_1, ... starts from one defector at the origin. mu_u is the expected number
+  The deterministic trajectory s_0, s_1, ... has one defector at the origin in s_0. mu_u is the expected number
   of individuals with a new strategy other than the strategy in s_{u+1}, after one generation of the stochastic
   rule from s_u.
   '''

@@ -1,4 +1,4 @@
-'''The rule on a graph in compressed sparse rows equals the rule on the square lattice, and ties raise an error.'''
+'''The rule on a graph in compressed sparse rows equals the rule on the square lattice. A ValueError is raised at a tie.'''
 
 from fractions import Fraction
 from itertools import pairwise

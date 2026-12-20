@@ -7,7 +7,7 @@ A neighbor of weight m is counted m times.
 A cooperator with k cooperating neighbors earns w + k. A defector with k cooperating neighbors earns b k. In every
 generation, every individual adopts the strategy of the highest earner in the closed neighborhood. The closed
 neighborhood of an individual consists of the individual and the neighbors. The payoffs are multiplied by the
-common denominator of b and w, so every comparison is a comparison of integers. An error is raised for a tie
+common denominator of b and w, so every comparison is a comparison of integers. A ValueError is raised for a tie
 between the best cooperator and the best defector of a closed neighborhood.
 '''
 
@@ -120,7 +120,7 @@ def midpoint(w, Delta, lo, hi):
 def step(C, g, b, w=1):
   '''One generation of the deterministic rule on the graph g from the state C.
 
-  C is a boolean array with True for a cooperator. The value is the next state. An error is raised when the
+  C is a boolean array with True for a cooperator. The value is the next state. A ValueError is raised when the
   best cooperator and the best defector of a closed neighborhood earn the same payoff.
   '''
   b, w = Fraction(b), Fraction(w)

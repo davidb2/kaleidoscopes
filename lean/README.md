@@ -1,7 +1,7 @@
 # Lean proofs
 
-Machine-checked statements of the Letter "Fractals and mirrors in evolutionary kaleidoscopes" (Brewster and
-Nowak) and of the Supplementary Information (SI). The project is written in Lean 4 (version 4.36.0-rc2, file
+We give Lean proofs of statements of the Letter "Fractals and mirrors in evolutionary kaleidoscopes" (Brewster
+and Nowak) and of the Supplementary Information (SI). The project is written in Lean 4 (version 4.36.0-rc2, file
 `lean-toolchain`) with the Mathlib library at the tag `v4.36.0-rc2` (commit
 `9d581dfff2e41de989072ea63abf3daf69311520` in `lake-manifest.json`). The project has 31 Lean files with about
 7,000 lines. No file has a `sorry` or an `axiom` declaration. Every main theorem depends only on the standard
@@ -24,7 +24,7 @@ in the folder `lean`.
 With the first command, the compiled Mathlib library is downloaded. With the second command, every proof of
 the project is checked. With the third command, the axioms of the main theorems are printed.
 `Kaleidoscopes/Audit.lean` is not part of the default target. With the compiled Mathlib library, the build of
-the project and of the audit takes about 9 minutes on four cores.
+the project and of the audit requires about 9 minutes on four cores.
 
 ## Dictionary
 

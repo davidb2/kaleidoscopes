@@ -1,8 +1,8 @@
 '''Figure style: fonts, the four colors of a state, axes placed in inches, and the saving of panels and figures.
 
-A panel notebook draws one panel on a canvas of the full figure size, at the final position of the panel, and
-saves the panel with save_panel. save_panel stores the pixel offset of the panel in the PNG. A figure notebook
-places every panel PNG at the stored offset with assemble, adds the panel letters, and saves the figure.
+In a panel notebook, one panel is drawn on a canvas of the full figure size, at the final position of the panel.
+The panel is saved with save_panel. The pixel offset of the panel is stored in the PNG. In a figure notebook,
+every panel PNG is placed at the stored offset with assemble. The panel letters are added, and the figure is saved.
 '''
 
 import io
@@ -93,8 +93,8 @@ def clean(ax, keep=('left', 'bottom')):
 def raster(ax, img, min_px=1400, **kw):
   '''Draw an RGB image without resampling.
 
-  An image with fewer than min_px pixels on the longer side is first enlarged by an integer factor, so that
-  a PDF viewer shows sharp pixels.
+  An image with fewer than min_px pixels on the longer side is first enlarged by an integer factor. The enlarged
+  pixels are sharp in a PDF viewer.
   '''
   img = np.asarray(img)
   if img.dtype != np.uint8:
@@ -149,7 +149,7 @@ def _texts(fig):
 
 
 def audit(fig):
-  '''Raise an error for a text below MIN_PT points, a text outside the figure, or two overlapping texts.'''
+  '''A ValueError is raised for a text below MIN_PT points, a text outside the figure, or two overlapping texts.'''
   fig.canvas.draw()
   r = fig.canvas.get_renderer()
   fb = fig.bbox
@@ -172,7 +172,7 @@ def audit(fig):
 def save_panel(fig, name, pad=0.03):
   '''Save name.png and name.pdf cropped to the drawn panel, and close fig.
 
-  The PNG stores the pixel offset of the crop in the figure, which assemble uses.
+  The pixel offset of the crop in the figure is stored in the PNG and is read by assemble.
   '''
   audit(fig)
   r = fig.canvas.get_renderer()

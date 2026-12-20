@@ -7,7 +7,8 @@ seed 0. Panels c and d have the mean asymmetry of 200 trajectories for t <= 512.
 Trajectory r for the values b and beta has the seed [numerator of b, denominator of b, beta, r].
 
 The claims of the caption and of the text about the simulations are written to numbers/fig3_claims.json. The
-3000 trajectories need about 35 core-hours. We compute the trajectories in parallel on every available core.
+computation of the 3000 trajectories requires about 100 core-hours, 2 h 6 min on 48 cores. We compute the
+trajectories in parallel on every available core.
 '''
 
 import os
