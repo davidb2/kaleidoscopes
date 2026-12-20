@@ -14,7 +14,8 @@ Lemma S15 on the probability of a deviation, and `runProb` is the probability of
 
 ## Building
 
-Install [elan](https://github.com/leanprover/elan), the Lean toolchain manager. Then run the following commands in the folder `lean`.
+Install [elan](https://github.com/leanprover/elan), the Lean toolchain manager. Then enter the following commands
+in the folder `lean`.
 
     lake exe cache get
     lake build
@@ -22,15 +23,15 @@ Install [elan](https://github.com/leanprover/elan), the Lean toolchain manager. 
 
 With the first command, the compiled Mathlib library is downloaded. With the second command, every proof of
 the project is checked. With the third command, the axioms of the main theorems are printed.
-`Kaleidoscopes/Audit.lean` is not part of the default target. With the Mathlib cache, the build of the project takes about BUILD_MINUTES minutes on
-four cores.
+`Kaleidoscopes/Audit.lean` is not part of the default target. With the compiled Mathlib library, the build of
+the project and of the audit takes about 9 minutes on four cores.
 
 ## Dictionary
 
 In the SI, U(x) is the set of neighbors of an individual x, and U[x] is the closed neighborhood. The Lean
 statements of the deterministic dynamics hold for an arbitrary tie rule. The value of the tie rule is used only
-in a state with a tie between a cooperator and a defector. By Lemma S1, no state of the square lattice has a tie for
-w = 1 and 1.8 < b < 2.
+in a state with a tie between a cooperator and a defector. By Lemma S1, no state of the square lattice has a
+tie for w = 1 and 1.8 < b < 2.
 
 | Lean name | Object of the paper |
 |---|---|
