@@ -4,8 +4,8 @@ A cooperator with k cooperating neighbors earns w + k. A defector with k coopera
 every generation, every individual adopts the strategy of the highest earner in the closed neighborhood, which
 is the individual and the neighbors. On Z^2, an individual has eight neighbors. On Z^d, two individuals at
 distinct points are neighbors if every coordinate differs by at most one, so an individual has 3^d - 1
-neighbors. The payoffs are multiplied by the common denominator of b and w, so every comparison is a comparison
-of integers.
+neighbors. The payoffs are multiplied by the common denominator of b and w, so every comparison is a
+comparison of integers.
 '''
 
 from fractions import Fraction
@@ -78,9 +78,9 @@ def _axis(ax, s):
 def _box(A, op, outside):
   '''op (np.add or np.maximum) of an orthant array A over the box {-1, 0, 1}^d around every entry.
 
-  Entry A[x_1, ..., x_d] belongs to the point (x_1, ..., x_d) with every x_i >= 0. Before the first entry of an
-  axis, the value at coordinate -1 equals the value at coordinate 1, by the symmetry under the change of sign
-  of the coordinate. After the last entry of an axis, the value is outside.
+  Entry A[x_1, ..., x_d] belongs to the point (x_1, ..., x_d) with every x_i >= 0. Before the first entry of
+  an axis, the value at coordinate -1 equals the value at coordinate 1, by the symmetry under the change of
+  sign of the coordinate. After the last entry of an axis, the value is outside.
   '''
   P = np.pad(A, 1, constant_values=outside)
   for ax in range(A.ndim):
@@ -93,10 +93,10 @@ def _box(A, op, outside):
 def orthant_step(C, b, w=1):
   '''One generation of the rule on Z^d, for a state without change under every change of sign of a coordinate.
 
-  C is a boolean d-dimensional array with True for a cooperator. Entry C[x_1, ..., x_d] with 0 <= x_i < n is the
-  strategy of the individuals at the points (+-x_1, ..., +-x_d). Every individual with a coordinate of absolute
-  value n - 1 or more is a cooperator. The value is the array of the next generation. A ValueError is raised
-  when the best cooperator and the best defector of a closed neighborhood earn the same payoff.
+  C is a boolean d-dimensional array with True for a cooperator. Entry C[x_1, ..., x_d] with 0 <= x_i < n is
+  the strategy of the individuals at the points (+-x_1, ..., +-x_d). Every individual with a coordinate of
+  absolute value n - 1 or more is a cooperator. The value is the array of the next generation. A ValueError is
+  raised when the best cooperator and the best defector of a closed neighborhood earn the same payoff.
   '''
   d = C.ndim
   b, w = Fraction(b), Fraction(w)

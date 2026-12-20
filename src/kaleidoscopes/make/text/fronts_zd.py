@@ -1,16 +1,16 @@
-'''The exact computations on Z^3 and Z^4 at w = 1 of SI Sec. S2, and the interval of the front theorem at w = 1.
+'''The exact computations on Z^3 and Z^4 at w = 1 of SI Sec. S2, and the interval of the front theorem.
 
-We compute the trajectory from one defector at the origin in integer arithmetic, on Z^3 for 27/17 < b < 8/5 and
-t <= 128, and on Z^4 for 81/62 < b < 17/13 and t <= 129, at the midpoint of each interval. We check six facts.
-Each interval lies between two consecutive comparison values, so every b of the interval has the same
-trajectory. No state of the trajectory has a tie. A ValueError is raised at a tie. In every generation t >= 1,
-s_t(u, t) = D exactly when u is in P_t^(d-1). Level t - 1 has more defectors than level t at every odd t with
-3 <= t <= 19 on Z^3 and with 3 <= t <= 9 on Z^4. At w = 1, the interval of the front theorem is empty for
-3 <= d <= 12. For 2 <= d <= 8 and a grid of weights w, the interval is nonempty exactly when
+We compute the trajectory from one defector at the origin in integer arithmetic, on Z^3 for 27/17 < b < 8/5
+and t <= 128, and on Z^4 for 81/62 < b < 17/13 and t <= 129, at the midpoint of each interval. We check six
+facts. Each interval lies between two consecutive comparison values, so every b of the interval has the same
+trajectory. No state of the trajectory has a tie. A ValueError is raised at a tie. In every generation
+t >= 1, s_t(u, t) = D exactly when u is in P_t^(d-1). Level t - 1 has more defectors than level t at every odd
+t with 3 <= t <= 19 on Z^3 and with 3 <= t <= 9 on Z^4. At w = 1, the interval of the front theorem is empty
+for 3 <= d <= 12. For 2 <= d <= 8 and a grid of weights w, the interval is nonempty exactly when
 2w > 3^d - 3 2^d + 2.
 
 The results are written to numbers/fronts_zd.json. Run from src/ on a cluster node as
-python -m kaleidoscopes.make.text.fronts_zd (about 4 min on one core, 20 GB memory).
+python -m kaleidoscopes.make.text.fronts_zd (about 15 min on one core, 17 GB of memory).
 '''
 
 from fractions import Fraction
@@ -30,7 +30,7 @@ def consecutive(lo, hi, values):
 
 
 def computation(d):
-  '''Results of the trajectory on Z^d at w = 1 from one defector at the origin, as a dict for the JSON file.'''
+  '''Results of the trajectory on Z^d at w = 1 from one defector at the origin, for the JSON file.'''
   T, (t0, t1) = CASES[d]
   lo, hi = INTERVALS_W1[d]
   b = (lo + hi) / 2

@@ -1,9 +1,9 @@
-'''The expanding front P_t of the Letter, built from Pascal's triangle modulo two, and the interval of b of the
-front theorem on Z^d.
+'''The expanding front P_t of the Letter, built from Pascal's triangle modulo two, and the interval of b of
+the front theorem on Z^d.
 
 For a generation t >= 1, let m = floor((t - 1) / 2), r_t = 1 for odd t, and r_t = 2 for even t. Let S_m be the
-set of positions j of the odd entries binom(m, j) of row m of Pascal's triangle. The expanding front P_t is the
-union of the blocks of the integers x with |x - 2(2j - m)| <= r_t, over j in S_m.
+set of positions j of the odd entries binom(m, j) of row m of Pascal's triangle. The expanding front P_t is
+the union of the blocks of the integers x with |x - 2(2j - m)| <= r_t, over j in S_m.
 '''
 
 from fractions import Fraction
@@ -49,9 +49,9 @@ def front_power(t, n, k):
 
 
 def edge_row(C, t):
-  '''The edge (x, t, ..., t) for x = -t, ..., t of an orthant array C of generation t, with True for a defector.
+  '''The edge (x, t, ..., t) for x = -t, ..., t of an orthant array C of generation t.
 
-  C is an orthant array of kaleidoscopes.lattice.orthant_trajectory.
+  C is an orthant array of kaleidoscopes.lattice.orthant_trajectory. True is a defector in the edge.
   '''
   e = ~C[(slice(0, t + 1),) + (t,) * (C.ndim - 1)]
   return np.concatenate([e[:0:-1], e])
@@ -60,8 +60,8 @@ def edge_row(C, t):
 def theorem_interval(d, w):
   '''The interval lo < b < hi of the front theorem on Z^d with weight w, as a pair of Fractions.
 
-  The conditions are (3^d - 2^d) b > w + 3^d - 1 and (3^d - 3 2^(d-1)) b < w + 3^d - 1 - 3 2^(d-2). The interval
-  is empty when lo >= hi.
+  The conditions are (3^d - 2^d) b > w + 3^d - 1 and (3^d - 3 2^(d-1)) b < w + 3^d - 1 - 3 2^(d-2). The
+  interval is empty when lo >= hi.
   '''
   lam = Fraction(w) + 3**d - 1
   return lam / (3**d - 2**d), (lam - 3 * 2 ** (d - 2)) / (3**d - 3 * 2 ** (d - 1))

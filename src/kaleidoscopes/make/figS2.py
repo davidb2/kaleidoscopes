@@ -5,10 +5,10 @@ We compute the trajectory from one defector at the origin for t <= 128 in intege
 two consecutive comparison values, so every b of the interval has the same trajectory (checked in
 kaleidoscopes.make.text.fronts_zd). Each edge equals the expanding front P_t, as asserted.
 
-Run from src/ on a cluster node as python -m kaleidoscopes.make.figS2 (about 4 min on one core, 20 GB memory).
+Run from src/ on a cluster node as python -m kaleidoscopes.make.figS2 (about 14 min on one core, 17 GB of
+memory).
 '''
 
-# ruff: noqa: N999
 
 import numpy as np
 
@@ -48,7 +48,8 @@ def cube(C, t):
 def faces(prev, cur, t):
   '''Palette indices 2 prev + cur of the faces x = t, y = t, and z = t of the cube [-t, t]^3.
 
-  Entry [i, j] of a face is the individual whose two other coordinates are i - t and j - t, in the order x, y, z.
+  Entry [i, j] of a face is the individual with the two other coordinates i - t and j - t, in the order x, y,
+  z.
   '''
   F = 2 * cube(prev, t).astype(np.uint8) + cube(cur, t)
   return np.stack([F[-1, :, :], F[:, -1, :], F[:, :, -1]])

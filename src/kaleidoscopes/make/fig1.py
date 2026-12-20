@@ -20,9 +20,9 @@ LO, HI = Fraction(9, 5), Fraction(2)
 B = (LO + HI) / 2
 T = 256
 TA = 128  # generation of panel a
-M = 130  # panel a displays the square [-M, M]^2
-K = 12  # the insets display the top right corner of K by K individuals
-TC = 8  # panel c displays the generations t <= TC
+M = 130  # panel a is the square [-M, M]^2
+K = 12  # each inset is the top right corner of K by K individuals
+TC = 8  # panel c has the generations t <= TC
 
 
 def outer_rows(traj):
@@ -61,7 +61,7 @@ def main():
   check_front(traj)
   assert int((~traj[TA]).sum()) == 50389  # Table 2 of Nowak and May (1993)
   rows = outer_rows(traj)
-  complete = [t for t in range(T + 1) if (rows[t, T - t : T + t + 1] == 1).all()]
+  complete = [t for t in range(T + 1) if (rows[t, T - t : T + t + 1] == 1).all()]  # every individual is D
   assert complete == [0] + [2**k for k in range(9)]
   lo, hi, _ = dec_interval(LO, HI)
 
