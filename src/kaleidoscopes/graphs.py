@@ -1,14 +1,14 @@
 '''Graphs as compressed sparse rows, and the deterministic rule on a graph in exact integer arithmetic.
 
 A graph with n vertices has two integer arrays indptr and indices. The neighbors of vertex x are
-indices[indptr[x]:indptr[x + 1]]. A weighted graph also has one positive integer weight per entry of indices,
-which counts a neighbor with repetition.
+indices[indptr[x]:indptr[x + 1]]. A weighted graph also has one positive integer weight per entry of indices.
+A neighbor of weight m is counted m times.
 
 A cooperator with k cooperating neighbors earns w + k. A defector with k cooperating neighbors earns b k. In every
-generation, every individual adopts the strategy of the highest earner in the closed neighborhood, which is the
-individual and the neighbors. The payoffs are multiplied by the common denominator of b and w, so every comparison
-is a comparison of integers. A tie between the best cooperator and the best defector of a closed neighborhood
-raises an error.
+generation, every individual adopts the strategy of the highest earner in the closed neighborhood. The closed
+neighborhood of an individual consists of the individual and the neighbors. The payoffs are multiplied by the
+common denominator of b and w, so every comparison is a comparison of integers. An error is raised for a tie
+between the best cooperator and the best defector of a closed neighborhood.
 '''
 
 from collections import deque
@@ -110,7 +110,7 @@ def interval(w, Delta, b):
 
 
 def midpoint(w, Delta, lo, hi):
-  '''The midpoint of lo < b < hi, after a check that lo and hi are consecutive comparison values.'''
+  '''The midpoint of lo < b < hi, for consecutive comparison values lo and hi (asserted).'''
   lo, hi = Fraction(lo), Fraction(hi)
   b = (lo + hi) / 2
   assert interval(w, Delta, b) == (lo, hi), (w, Delta, lo, hi)
@@ -120,8 +120,8 @@ def midpoint(w, Delta, lo, hi):
 def step(C, g, b, w=1):
   '''One generation of the deterministic rule on the graph g from the state C.
 
-  C is a boolean array with True for a cooperator. Returns the next state. Raises an error when the best
-  cooperator and the best defector of a closed neighborhood earn the same payoff.
+  C is a boolean array with True for a cooperator. The value is the next state. An error is raised when the
+  best cooperator and the best defector of a closed neighborhood earn the same payoff.
   '''
   b, w = Fraction(b), Fraction(w)
   L = lcm(b.denominator, w.denominator)
@@ -170,10 +170,10 @@ def distances(g, sources):
 
 
 def ball(nbr, seeds, R):
-  '''The ball of graph radius R about the seeds in a graph given by the neighbor function nbr.
+  '''The ball of graph radius R about the seeds in the graph of the neighbor function nbr.
 
-  nbr(v) is the list of the neighbors of the point v. Returns the points in breadth-first order, the graph
-  distance of every point from the seeds, and the graph induced on the points.
+  nbr(v) is the list of the neighbors of the point v. The values are the points in breadth-first order, the
+  graph distance of every point from the seeds, and the graph induced on the points.
   '''
   index = {v: i for i, v in enumerate(seeds)}
   points, dist = list(seeds), [0] * len(seeds)

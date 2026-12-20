@@ -8,7 +8,7 @@ trajectory. The pictures of panels b to g are stored as palette indices, 2 prev 
 no individual. A tile of a hyperbolic disc is drawn with geodesic edges. An individual of a Euclidean patch is
 drawn as the set of the points nearest the position of the individual.
 
-Run from src/ as python -m kaleidoscopes.make.figS1 (about 60 s on one core).
+Run from src/ as python -m kaleidoscopes.make.figS1 (about 30 s on one core).
 '''
 
 # ruff: noqa: N999
@@ -53,7 +53,7 @@ def panel_a(t=44, lo=F(9, 5), hi=F(2)):
 
 
 def panel(p, tiling, kind, w, lo, hi, t):
-  '''The kaleidoscope of I_2(p) on the given tiling and graph kind, as palette indices of the picture.'''
+  '''The kaleidoscope of I_2(p) on one row of PANELS, as palette indices of the picture.'''
   if isinstance(tiling, tuple):
     til = TL.hyperbolic_disc(*tiling)
   else:

@@ -1,20 +1,20 @@
 '''The self-similar fronts on two plane graphs at w = 1 (SI Sec. S2).
 
 The graphs are the tiling by squares and octagons with tiles sharing an edge as neighbors, for 1.8 < b < 2 and
-2.25 < b < 3, and the triangular lattice with the 12 nearest vertices as neighbors, for 2.1(6) < b < 2.6. We
-compute the trajectory from one defector for t <= 256, once for every interval between consecutive comparison
-values inside a stated range, at the midpoint of the interval. The front of generation t is the set of defectors
-at graph distance t from the initial defector. For every k and 1 <= u <= 2^k with 2^k + u <= 256, we check that
-the front of generation 2^k + u is the part at graph distance 2^k + u of the union of the translates of the front
-of generation u by the corner vectors of 2^k. The corner vectors of r are the vectors from the initial defector to
+2.25 < b < 3, and the triangular lattice with the 12 nearest vertices as neighbors, for
+2.1\\overline{6} < b < 2.6. We compute the trajectory from one defector for t <= 256, once for every interval
+between consecutive comparison values inside a stated range, at the midpoint of the interval. The front of
+generation t is the set of defectors at graph distance t from the initial defector. For every k and
+1 <= u <= 2^k with 2^k + u <= 256, we check whether the front of generation 2^k + u equals the part at graph
+distance 2^k + u of the union of the translates of the front of generation u by the corner vectors of 2^k. The corner vectors of r are the vectors from the initial defector to
 the individuals at graph distance r with the largest Euclidean distance from the initial defector.
 
 The individuals are points with integer coordinates, and the squared Euclidean distances are integers. The
 payoffs are compared in integer arithmetic. We also compute the trajectory at every comparison value inside a
 stated range and record the first generation with a tie, if any.
 
-Run from src/ on a cluster node as python -m kaleidoscopes.make.text.plane_graphs (about 12 min on one core,
-8 GB of memory). The results are written to src/numbers/plane_graphs.json.
+Run from src/ on a cluster node as python -m kaleidoscopes.make.text.plane_graphs (about 5 min on one core,
+2 GB of memory). The results are written to src/numbers/plane_graphs.json.
 '''
 
 import time
@@ -37,7 +37,7 @@ GRAPHS = {
 
 
 def intervals(Delta, lo, hi):
-  '''The intervals between consecutive comparison values from lo to hi, which are comparison values.'''
+  '''The intervals between consecutive comparison values from lo to hi, for comparison values lo and hi.'''
   vals = G.comparison_values(W, Delta)
   assert lo in vals and hi in vals
   inside = [v for v in vals if lo <= v <= hi]
@@ -60,9 +60,11 @@ def fronts(points, dist, g, b):
 
 
 def check_translates(front, layers, corners):
-  '''The number of pairs (2^k, u) with 1 <= u <= 2^k and 2^k + u <= T, and the list of the pairs for which the
-  front of generation 2^k + u differs from the part at graph distance 2^k + u of the union of the translates of the
-  front of generation u by the corner vectors of 2^k.'''
+  '''The number of pairs (2^k, u) with 1 <= u <= 2^k and 2^k + u <= T, and the list of the failures.
+
+  A pair (2^k, u) is a failure when the front of generation 2^k + u differs from the part at graph distance
+  2^k + u of the union of the translates of the front of generation u by the corner vectors of 2^k.
+  '''
   failures, tested = [], 0
   k = 0
   while 2**k + 1 <= T:

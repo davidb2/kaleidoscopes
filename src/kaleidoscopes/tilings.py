@@ -67,7 +67,7 @@ def trace_faces(P, nbrs):
 
 
 class Tiling:
-  '''Vertices at the complex positions P and tiles given as lists of vertices.'''
+  '''Vertices at the complex positions P and tiles stored as lists of vertices.'''
 
   def __init__(self, P, faces):
     self.P = np.asarray(P, dtype=complex)
@@ -75,7 +75,7 @@ class Tiling:
 
   @classmethod
   def from_edges(cls, P, edges, radius):
-    '''The convex faces of the plane graph with the given edges between the vertices within radius.'''
+    '''The convex faces of the plane graph of the edges between the vertices within radius.'''
     P = np.asarray(P, dtype=complex)
     keep = np.abs(P) <= radius
     new = np.full(len(P), -1, np.int64)
@@ -128,7 +128,7 @@ class Tiling:
     '''The tiling with every vertex v cut off at the fraction s of every edge from v.'''
     key, pts, links = {}, [], []
 
-    def node(v, u):
+    def half_edge(v, u):
       if (v, u) not in key:
         key[(v, u)] = len(pts)
         pts.append(self.P[v] + s * (self.P[u] - self.P[v]))
@@ -138,12 +138,12 @@ class Tiling:
       k = len(f)
       for i in range(k):
         a, b, c = f[i - 1], f[i], f[(i + 1) % k]
-        links.append((node(b, a), node(b, c)))
-        links.append((node(b, c), node(c, b)))
+        links.append((half_edge(b, a), half_edge(b, c)))
+        links.append((half_edge(b, c), half_edge(c, b)))
     return Tiling.from_edges(np.array(pts), links, np.abs(self.P).max() - 2)
 
   def graph(self, kind):
-    '''The graph of individuals of the given kind (KINDS) and the positions of the individuals.'''
+    '''The graph of individuals of the kind kind, one of KINDS, and the positions of the individuals.'''
     if kind == 'vert_edge':
       nb = [set() for _ in self.P]
       for a, b in self.edges():
@@ -280,7 +280,7 @@ def patch(build, size=30000):
 
 # ---------------------------------------------------------------------------------------------- hyperbolic discs
 def _mobius(a, z):
-  '''The isometry of the Poincare disc that moves a to the origin.'''
+  '''The isometry of the Poincare disc with the image 0 of the point a.'''
   return (z - a) / (1 - np.conj(a) * z)
 
 
@@ -385,7 +385,7 @@ def triangular_norm2(v):
 
 # ------------------------------------------------------------------------------------------------------ pictures
 def _fill_labels(polygons, px):
-  '''Labels of the pixels of a px x px picture with the polygons drawn in order, each given in pixel units.'''
+  '''Labels of the pixels of a px x px picture with the polygons drawn in order, in pixel units.'''
   im = Image.new('RGB', (px, px), (255, 255, 255))
   draw = ImageDraw.Draw(im)
   for i, poly in enumerate(polygons):

@@ -2,13 +2,14 @@
 
 Panel a has the orbits of I_2(4) on the 7 x 7 board. Panels b and c have the state of the 99 x 99 board and the
 state of the chamber game at t = 217, for w = 1 and b = 1.85. We compute the board and the chamber game side by
-side and assert at every generation that the board state is the lift of the chamber state (Proposition 2).
+side, and we assert the equality of the board state and the lift of the chamber state at every generation
+(Proposition 2).
 Panel d has the Penrose patch with tiles sharing an edge as neighbors, and panel e has the disc of the hyperbolic
 tiling by heptagons with vertices of a common tile as neighbors. Each b of panels d and e is the midpoint of an
 interval between consecutive comparison values, so every b of the interval has the same trajectory. The pictures
 of panels d and e are stored as palette indices, 2 prev + cur for an individual and 4 for no individual.
 
-Run from src/ as python -m kaleidoscopes.make.fig2 (about 40 s on one core).
+Run from src/ as python -m kaleidoscopes.make.fig2 (about 10 s on one core).
 '''
 
 import time
@@ -78,7 +79,7 @@ def panels_bc():
 def kaleidoscope(g, pos, p, w, lo, hi, T, initial, tol):
   '''The states at generations T - 1 and T from the initial defectors, and the group I_2(p) of the patch.
 
-  Asserts that the group has order 2 p and that both states are I_2(p)-symmetric.
+  We assert the order 2 p of the group and the I_2(p) symmetry of the two states.
   '''
   b = G.midpoint(w, int(g.degrees().max()), lo, hi)
   prev, cur = G.last_two(~initial, g, b, T, w)

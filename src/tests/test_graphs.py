@@ -30,7 +30,7 @@ def midpoints(w, Delta, lo, hi):
 @pytest.mark.parametrize('w', [Fraction(1), Fraction(3, 2)])
 @pytest.mark.parametrize('defectors', [[(0, 0)], [(0, 0), (1, 0)], [(0, 0), (1, 1), (-1, 2)]])
 def test_graph_rule_equals_lattice_rule(w, defectors):
-  '''On a window of Z^2 with a margin of two cooperators on every side, both rules have the same states.'''
+  '''On a window of Z^2 with a margin of two cooperators on every side, the two rules have equal states.'''
   T = 8
   for b in midpoints(w, 8, Fraction(1), Fraction(3)):
     traj = lattice.square_trajectory(defectors, b, T, w)
@@ -43,7 +43,7 @@ def test_graph_rule_equals_lattice_rule(w, defectors):
 
 
 def test_tie_raises():
-  '''At b = 9/8 and w = 1, a single defector and a cooperator with eight cooperating neighbors both earn 9.'''
+  '''At b = 9/8 and w = 1, a single defector and a cooperator with eight cooperating neighbors earn 9 each.'''
   g = TL.square_board(9)
   C = np.ones(81, bool)
   C[40] = False
@@ -59,7 +59,7 @@ def test_interval_and_midpoint():
 
 
 def test_weighted_rule_counts_repetitions():
-  '''A vertex with the neighbor y of weight 3 counts y three times in the number of cooperating neighbors.'''
+  '''A neighbor y of weight 3 is counted three times in the number of cooperating neighbors.'''
   g = G.from_counts([{1: 3}, {0: 1}])
   C = np.array([False, True])
   assert np.array_equal(G.step(C, g, Fraction(1, 2), 1), [False, False])

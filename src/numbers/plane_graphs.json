@@ -1,0 +1,191 @@
+{
+ "T": 256,
+ "w": 1,
+ "graphs": [
+  {
+   "graph": "squares_octagons",
+   "Delta": 8,
+   "individuals": 267289,
+   "ball_radius": 258,
+   "ranges": [
+    {
+     "lo": "9/5",
+     "hi": "2",
+     "tex": "1.8<b<2",
+     "intervals": [
+      {
+       "lo": "9/5",
+       "hi": "2",
+       "b": "19/10",
+       "tested": 255,
+       "failures": []
+      }
+     ],
+     "comparison_values": [],
+     "holds": true
+    },
+    {
+     "lo": "9/4",
+     "hi": "3",
+     "tex": "2.25<b<3",
+     "intervals": [
+      {
+       "lo": "9/4",
+       "hi": "7/3",
+       "b": "55/24",
+       "tested": 255,
+       "failures": []
+      },
+      {
+       "lo": "7/3",
+       "hi": "5/2",
+       "b": "29/12",
+       "tested": 255,
+       "failures": []
+      },
+      {
+       "lo": "5/2",
+       "hi": "8/3",
+       "b": "31/12",
+       "tested": 255,
+       "failures": []
+      },
+      {
+       "lo": "8/3",
+       "hi": "3",
+       "b": "17/6",
+       "tested": 255,
+       "failures": []
+      }
+     ],
+     "comparison_values": [
+      {
+       "b": "7/3",
+       "first_tie": 31,
+       "failures": null
+      },
+      {
+       "b": "5/2",
+       "first_tie": 14,
+       "failures": null
+      },
+      {
+       "b": "8/3",
+       "first_tie": 14,
+       "failures": null
+      }
+     ],
+     "holds": true
+    }
+   ],
+   "corner_vectors": {
+    "1": 4,
+    "2": 4,
+    "4": 4,
+    "8": 4,
+    "16": 4,
+    "32": 4,
+    "64": 4,
+    "128": 4,
+    "256": 4
+   }
+  },
+  {
+   "graph": "triangular12",
+   "Delta": 12,
+   "individuals": 599851,
+   "ball_radius": 258,
+   "ranges": [
+    {
+     "lo": "13/6",
+     "hi": "13/5",
+     "tex": "2.1\\overline{6}<b<2.6",
+     "intervals": [
+      {
+       "lo": "13/6",
+       "hi": "11/5",
+       "b": "131/60",
+       "tested": 255,
+       "failures": []
+      },
+      {
+       "lo": "11/5",
+       "hi": "9/4",
+       "b": "89/40",
+       "tested": 255,
+       "failures": []
+      },
+      {
+       "lo": "9/4",
+       "hi": "7/3",
+       "b": "55/24",
+       "tested": 255,
+       "failures": []
+      },
+      {
+       "lo": "7/3",
+       "hi": "12/5",
+       "b": "71/30",
+       "tested": 255,
+       "failures": []
+      },
+      {
+       "lo": "12/5",
+       "hi": "5/2",
+       "b": "49/20",
+       "tested": 255,
+       "failures": []
+      },
+      {
+       "lo": "5/2",
+       "hi": "13/5",
+       "b": "51/20",
+       "tested": 255,
+       "failures": []
+      }
+     ],
+     "comparison_values": [
+      {
+       "b": "11/5",
+       "first_tie": 5,
+       "failures": null
+      },
+      {
+       "b": "9/4",
+       "first_tie": 15,
+       "failures": null
+      },
+      {
+       "b": "7/3",
+       "first_tie": 15,
+       "failures": null
+      },
+      {
+       "b": "12/5",
+       "first_tie": null,
+       "failures": []
+      },
+      {
+       "b": "5/2",
+       "first_tie": 14,
+       "failures": null
+      }
+     ],
+     "holds": true
+    }
+   ],
+   "corner_vectors": {
+    "1": 6,
+    "2": 6,
+    "4": 6,
+    "8": 6,
+    "16": 6,
+    "32": 6,
+    "64": 6,
+    "128": 6,
+    "256": 6
+   }
+  }
+ ],
+ "holds": true
+}
