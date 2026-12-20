@@ -11,7 +11,6 @@ drawn as the set of the points nearest the position of the individual.
 Run from src/ as python -m kaleidoscopes.make.figS1 (about 30 s on one core).
 '''
 
-# ruff: noqa: N999
 
 import time
 from fractions import Fraction as F

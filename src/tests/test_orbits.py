@@ -16,7 +16,8 @@ from kaleidoscopes import rootlattices as R
 
 
 def ball(lattice, seed, radius):
-  '''The points within distance radius of seed, the distances, and the neighbor table with -1 beyond the ball.'''
+  '''The points within distance radius of seed, the distances, and the neighbor table with -1 beyond the
+  ball.'''
   dist = {tuple(p): 0 for p in seed}
   frontier = [tuple(p) for p in seed]
   for t in range(1, radius + 1):
@@ -50,7 +51,8 @@ def direct(table, initial, b, T, w=1):
     best_d = np.where(real & D[closed], pay[closed], -1).max(1)
     mixed = (best_c >= 0) & (best_d >= 0)
     assert (best_c[mixed] != best_d[mixed]).all()
-    values |= {Fraction(int(c), L) / Fraction(int(d), int(b * L)) for c, d in zip(best_c[mixed], best_d[mixed])}
+    pairs = zip(best_c[mixed].tolist(), best_d[mixed].tolist())
+    values |= {Fraction(c, L) / Fraction(d, int(b * L)) for c, d in pairs}
     D = (best_c < 0) | (mixed & (best_d > best_c))
     states.append(D)
   return states, values
@@ -79,10 +81,10 @@ def test_lattice_quotient_equals_direct(name, lattice, group, seed, T, b):
   points, dist, table = ball(lattice, seed, T + 2)
   states, values = direct(table, np.flatnonzero(dist == 0), b, T)
   inside = dist <= T
-  node = Q.node_of(points[inside])
-  assert (node >= 0).all() and (Q.node_of(points[dist == T + 1]) < 0).all()
+  orbit = Q.orbit_of(points[inside])
+  assert (orbit >= 0).all() and (Q.orbit_of(points[dist == T + 1]) < 0).all()
   for t in range(T + 1):
-    assert (D[t][node] == states[t][inside]).all()
+    assert (D[t][orbit] == states[t][inside]).all()
   assert (lo, hi) == interval(values, b)
 
 
@@ -96,11 +98,11 @@ def test_sphere_quotient_equals_direct():
   for v in range(len(X)):
     nb = np.concatenate([edges[edges[:, 0] == v, 1], edges[edges[:, 1] == v, 0]])
     table[v, : len(nb)] = nb
-  node = Q.node_of(np.arange(len(X)))
+  orbit = Q.orbit_of(np.arange(len(X)))
   for b in (Fraction(29, 12), Fraction(19, 10), Fraction(13, 10), Fraction(31, 10)):
     D, iv = O.trajectory(Q, b, 40, keep=range(41))
     states, values = direct(table, corners, b, 40)
-    assert all((D[t][node] == states[t]).all() for t in range(41))
+    assert all((D[t][orbit] == states[t]).all() for t in range(41))
     assert iv == interval(values, b)
 
 

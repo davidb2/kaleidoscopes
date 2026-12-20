@@ -2,9 +2,9 @@
 
 A cooperator with k cooperating neighbors earns w + k. A defector with k cooperating neighbors earns b k. In
 every generation, every individual adopts the strategy of the highest earner in the closed neighborhood. A
-state constant on every orbit of the group stays constant on every orbit, so the state is known from one
-representative per orbit. The payoff of a representative is computed from every neighbor, in the state of the
-orbit of the neighbor.
+state constant on every orbit of the group is constant on every orbit in every later generation. We
+therefore store the state of one representative per orbit. The payoff of a representative is computed from
+every neighbor, in the state of the orbit of the neighbor.
 
 On a lattice with a reflection group given by integer simple roots S, the representative of an orbit is the
 point x of the orbit with <x, a> >= 0 for every simple root a, the point in the closed fundamental chamber. On
@@ -81,13 +81,13 @@ def _same_set(A, B):
 class Quotient:
   '''A graph modulo a group of automorphisms, on the orbits within distance R of the initial defectors.
 
-  Node i is the orbit of the vertex reps[i]. The nodes are sorted by the distance of the orbit from the
-  initial defectors, and the nodes start[t] to start[t + 1] - 1 have distance t. The initial defectors are the
-  nodes of distance 0. Row i of indptr, indices, weights holds the orbits of the neighbors of reps[i] and the
+  Orbit i is the orbit of the vertex reps[i]. The orbits are sorted by the distance from the initial
+  defectors. The orbits start[t] to start[t + 1] - 1 have distance t. The initial defectors are the
+  orbits of distance 0. Row i of indptr, indices, weights holds the orbits of the neighbors of reps[i] and the
   number of neighbors in each orbit. degree[i] is the number of neighbors of reps[i]. On a lattice, the extra
-  node len(reps) is the set of the orbits beyond distance R, cooperators with only cooperating neighbors, and
-  the trajectory is exact up to generation R. node_of(P) is the array of the nodes of the vertices or points
-  P, with -1 beyond distance R.
+  orbit number len(reps) is the union of the orbits beyond distance R. We treat the individuals beyond
+  distance R as cooperators with only cooperating neighbors. The trajectory is then exact up to generation R.
+  orbit_of(P) is the array of the orbit numbers of the vertices or points P, with -1 beyond distance R.
   '''
 
   reps: np.ndarray
@@ -98,7 +98,7 @@ class Quotient:
   degree: np.ndarray
   R: int
   finite: bool
-  node_of: Callable
+  orbit_of: Callable
 
 
 def lattice_quotient(lattice, S, seed, R, chunk=3_000_000):
@@ -106,7 +106,7 @@ def lattice_quotient(lattice, S, seed, R, chunk=3_000_000):
   distance R of the initial defectors seed.
 
   We assert the invariance of the neighbor offsets and of the initial defectors under every simple reflection.
-  Every element of the group is then an automorphism of the graph, and the initial state is constant on every
+  Every element of the group is then an automorphism of the graph. The initial state is then constant on every
   orbit. The orbits of distance t + 1 are found among the neighbors of the representatives of distance t.
   '''
   seed, S = np.array(seed, np.int64, ndmin=2), np.asarray(S, np.int64)
@@ -115,7 +115,7 @@ def lattice_quotient(lattice, S, seed, R, chunk=3_000_000):
     assert _same_set(reflect(lattice.offsets, a), lattice.offsets) and _same_set(reflect(seed, a), seed)
   d, dim = lattice.degree, lattice.dim
   assert d < 256
-  # A point x within distance R + 1 has |x| <= |seed| + (R + 1) |offset|, and a label 2 <x, a> / <a, a> of a
+  # A point x within distance R + 1 has |x| <= |seed| + (R + 1) |offset|. A label 2 <x, a> / <a, a> of a
   # point in the chamber is at most 2 |x| / |a|, below base.
   radius = np.linalg.norm(seed, axis=1).max() + (R + 1) * np.linalg.norm(lattice.offsets, axis=1).max()
   base = int(2 * radius / np.sqrt((S * S).sum(1).min())) + 1
@@ -130,7 +130,7 @@ def lattice_quotient(lattice, S, seed, R, chunk=3_000_000):
   X0 = dominant(seed, S)
   K0, first = np.unique(key(X0), return_index=True)
   shells, keys, start = [X0[first]], [K0], [0, len(K0)]
-  row_len, nodes, counts = [], [], []
+  row_len, targets, counts = [], [], []
   rows = max(1, chunk // d)
   for t in range(R + 1):
     X, K = shells[t], keys[t]
@@ -158,14 +158,14 @@ def lattice_quotient(lattice, S, seed, R, chunk=3_000_000):
       keys.append(Kn)
       start.append(start[-1] + len(Kn))
     row_keys = np.concatenate(row_keys)
-    node = np.full(len(row_keys), -1, np.int64)
+    target = np.full(len(row_keys), -1, np.int64)
     for Ks, s0 in ((Kp, start[max(t - 1, 0)]), (K, start[t]), (Kn, start[t + 1])):
       p = _find(row_keys, Ks)
-      node[p >= 0] = s0 + p[p >= 0]
-    assert t == R or (node >= 0).all()
-    nodes.append(node)
+      target[p >= 0] = s0 + p[p >= 0]
+    assert t == R or (target >= 0).all()
+    targets.append(target)
   n = start[-1]
-  indices = np.concatenate(nodes)
+  indices = np.concatenate(targets)
   indices[indices < 0] = n
   weights = np.concatenate(counts)
   indptr = np.concatenate([[0], np.cumsum(np.concatenate(row_len))]).astype(np.int64)
@@ -174,7 +174,7 @@ def lattice_quotient(lattice, S, seed, R, chunk=3_000_000):
   order = np.argsort(all_keys)
   sorted_keys = all_keys[order]
 
-  def node_of(P):
+  def orbit_of(P):
     P = np.array(P, np.int64, ndmin=2)
     out = np.full(len(P), -1, np.int64)
     inside = np.flatnonzero(lattice.contains(P))
@@ -186,7 +186,8 @@ def lattice_quotient(lattice, S, seed, R, chunk=3_000_000):
 
   reps = np.concatenate(shells)
   degree = np.full(n + 1, d, np.int64)
-  return Quotient(reps, np.array(start), indptr, indices.astype(np.int32), weights, degree, R, False, node_of)
+  indices = indices.astype(np.int32)
+  return Quotient(reps, np.array(start), indptr, indices, weights, degree, R, False, orbit_of)
 
 
 def graph_quotient(n, edges, perms, seed):
@@ -196,24 +197,24 @@ def graph_quotient(n, edges, perms, seed):
   The representative of an orbit is the smallest vertex of the orbit. With perms = [] the quotient is the
   graph.
   '''
-  orbit = np.arange(n)
+  smallest = np.arange(n)
   while True:
-    smaller = orbit.copy()
+    smaller = smallest.copy()
     for sigma in perms:
       np.minimum(smaller, smaller[sigma], out=smaller)
-    if (smaller == orbit).all():
+    if (smaller == smallest).all():
       break
-    orbit = smaller
-  reps, node = np.unique(orbit, return_inverse=True)
-  assert (np.isin(np.arange(n), seed) == np.isin(node, node[seed])).all(), 'seed is not a union of orbits'
+    smallest = smaller
+  reps, orbit = np.unique(smallest, return_inverse=True)
+  assert (np.isin(np.arange(n), seed) == np.isin(orbit, orbit[seed])).all(), 'seed is not a union of orbits'
   neighbors = [[] for _ in range(n)]
   for x, y in edges:
     neighbors[x].append(y)
     neighbors[y].append(x)
-  rows = [np.unique(node[neighbors[r]], return_counts=True) for r in reps]
+  rows = [np.unique(orbit[neighbors[r]], return_counts=True) for r in reps]
   dist = np.full(len(reps), -1)
-  dist[node[seed]] = 0
-  frontier, t = np.unique(node[seed]), 0
+  dist[orbit[seed]] = 0
+  frontier, t = np.unique(orbit[seed]), 0
   while len(frontier):
     t += 1
     nxt = np.unique(np.concatenate([rows[i][0] for i in frontier]))
@@ -234,13 +235,13 @@ def graph_quotient(n, edges, perms, seed):
     np.array([len(neighbors[r]) for r in reps[order]] + [0], np.int64),
     R,
     True,
-    lambda v: rank[node[v]],
+    lambda v: rank[orbit[v]],
   )
 
 
 @njit(parallel=True, cache=True)
 def _best(m, indptr, indices, weights, D, k, best):
-  '''The number k[x] of cooperating neighbors of every node x < m, and in best[x] the largest k of a
+  '''The number k[x] of cooperating neighbors of every orbit x < m, and in best[x] the largest k of a
   cooperator and the largest k of a defector in the closed neighborhood of x, with -1 for none.'''
   for x in prange(m):
     s = 0
@@ -267,7 +268,7 @@ def _best(m, indptr, indices, weights, D, k, best):
 def trajectory(Q, b, T, w=1, keep=()):
   '''The trajectory of the deterministic rule on the quotient Q up to generation T.
 
-  The result is (D, (lo, hi)). D[t] is the boolean array of the defecting nodes at generation t, for every t
+  The result is (D, (lo, hi)). D[t] is the boolean array of the defecting orbits at generation t, for every t
   in keep. lo < b < hi is the open interval between the nearest values (w + i)/j of the comparisons of the
   trajectory, with None for a missing bound. Every b in the interval has the same trajectory up to generation
   T. A ValueError is raised when the best cooperator and the best defector of a closed neighborhood earn the
@@ -286,7 +287,7 @@ def trajectory(Q, b, T, w=1, keep=()):
   compared = np.zeros((dmax + 1, dmax + 1), bool)
   out = {0: D[:n].copy()} if 0 in keep else {}
   for t in range(T):
-    # The defectors of generation t are within distance t, so only nodes within distance t + 1 can change.
+    # The defectors of generation t are within distance t. We update only the orbits within distance t + 1.
     m = int(Q.start[min(t + 2, len(Q.start) - 1)])
     _best(m, Q.indptr, Q.indices, Q.weights, D, k, best)
     kc, kd = best[:m, 0], best[:m, 1]
@@ -307,21 +308,22 @@ def trajectory(Q, b, T, w=1, keep=()):
 
 
 def plane(Q, u, v, m):
-  '''The nodes of the points A u + C v of a lattice for -m <= A, C <= m, as the array node[A + m, C + m].
+  '''The orbit numbers of the points A u + C v of a lattice for -m <= A, C <= m, as an array with the entry
+  [A + m, C + m] for the point A u + C v.
 
   The entry is -1 for a point outside the lattice or beyond distance R.
   '''
   A = np.arange(-m, m + 1)
   P = A[:, None, None] * np.asarray(u) + A[None, :, None] * np.asarray(v)
-  return Q.node_of(P.reshape(-1, P.shape[-1])).reshape(len(A), len(A))
+  return Q.orbit_of(P.reshape(-1, P.shape[-1])).reshape(len(A), len(A))
 
 
 def plane_pixels(index, px=900):
   '''A picture of px by px pixels of the points of a plane with square cells.
 
-  index[A + m, C + m] is the value of the point at (A, C), with A to the right and C up, and the value 4 marks
-  a point without an individual. Every pixel has the value of the nearest point. The points are turned by pi/4
-  when the turned points fit into a smaller square.
+  index[A + m, C + m] is the value of the point at (A, C), with A to the right and C up. The value 4 is the
+  value of a point without an individual. Every pixel has the value of the nearest point. The points are
+  turned by pi/4 when the turned points fit into a smaller square.
   '''
   m = (len(index) - 1) // 2
   A, C = np.nonzero(index < 4)

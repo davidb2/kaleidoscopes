@@ -216,7 +216,10 @@ def save_figure(fig, name, pad=0.05):
   im = im.crop(ImageOps.invert(im).getbbox())
   im = ImageOps.expand(im, border=round(pad * DPI), fill='white')
   im.save(name + '.png', dpi=(DPI, DPI))
-  im.save(name + '.pdf', resolution=DPI)
+  page = plt.figure(figsize=(im.width / DPI, im.height / DPI), dpi=DPI)
+  page.figimage(np.asarray(im), origin='upper')
+  page.savefig(name + '.pdf', dpi=DPI, metadata={'CreationDate': None})
+  plt.close(page)
   return show(name + '.png')
 
 

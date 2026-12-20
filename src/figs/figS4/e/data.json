@@ -1,0 +1,28 @@
+{
+ "group": "$F_4$",
+ "graph": "$D_4$ lattice",
+ "neighbors": 24,
+ "t": 128,
+ "b": "265/154",
+ "interval": [
+  "12/7",
+  "19/11"
+ ],
+ "interval_tex": [
+  "1.\\overline{714285}",
+  "1.\\overline{72}"
+ ],
+ "u": [
+  2,
+  2,
+  0,
+  0
+ ],
+ "v": [
+  2,
+  -2,
+  0,
+  0
+ ],
+ "representatives": 1069640
+}

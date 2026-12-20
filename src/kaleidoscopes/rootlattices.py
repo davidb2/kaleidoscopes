@@ -1,9 +1,9 @@
 '''The graphs and the reflection groups of Figs. S3 and S4.
 
 A reflection group is given by integer simple roots. A lattice graph has integer points as vertices. The
-lattices D_4, E_6, E_7, E_8 and the roots of F_4, E_6, E_7, E_8 are scaled by 2, and the diamond graph is scaled
-by 4. Every point, every neighbor offset, and every reflection is then integral. The sphere of Fig. S3 is the
-icosahedron with each face divided into nu^2 triangles, with the vertices pushed to the unit sphere.
+lattices D_4, E_6, E_7, E_8 and the roots of F_4, E_6, E_7, E_8 are scaled by 2, and the diamond graph is
+scaled by 4. Every point, every neighbor offset, and every reflection is then integral. The sphere of Fig. S3
+is the icosahedron with each face divided into nu^2 triangles, with the vertices pushed to the unit sphere.
 '''
 
 import itertools
@@ -96,8 +96,8 @@ class Lattice:
 def diamond():
   '''The diamond graph scaled by 4, with 4 neighbors.
 
-  The points are the points of Z^3 with even coordinates and a coordinate sum divisible by 4, together with the
-  same points shifted by (1, 1, 1). Neighbors differ by +-1 in every coordinate.
+  The points are the points of Z^3 with even coordinates and a coordinate sum divisible by 4, together with
+  the same points shifted by (1, 1, 1). Neighbors differ by +-1 in every coordinate.
   '''
 
   def contains(P):
@@ -119,8 +119,8 @@ def cubic4(degree):
 def root_lattice(name):
   '''The root lattice A4, D4, E6, E7, or E8 with the roots as neighbors.
 
-  D_4, E_6, E_7, E_8 are scaled by 2. E_8 has the points with all coordinates even or all coordinates odd and a
-  coordinate sum divisible by 4. E_7 has the points of E_8 with x_7 + x_8 = 0, and E_6 has the points of E_7
+  D_4, E_6, E_7, E_8 are scaled by 2. E_8 has the points with all coordinates even or all coordinates odd and
+  a coordinate sum divisible by 4. E_7 has the points of E_8 with x_7 + x_8 = 0. E_6 has the points of E_7
   with x_6 = x_7.
   '''
   if name == 'A4':
@@ -166,7 +166,7 @@ def sphere(nu):
 
   The result is the positions X of the N = 10 nu^2 + 2 vertices, the sorted edges, and the 12 vertices of the
   icosahedron. The vertex i A + j B + k C of the face ABC with i + j + k = nu has exact coordinates in the
-  integers and phi, so the vertices on a common edge of two faces are identified without rounding.
+  integers and phi. We identify the vertices on a common edge of two faces without rounding.
   '''
   V, faces = icosahedron()
   index, points, edges = {}, [], set()
@@ -198,9 +198,9 @@ def mirrors(X, edges, corners):
   '''The 15 mirrors of the icosahedron as permutations sigma of the vertices with the positions X.
 
   A mirror is the plane through the center perpendicular to the line from the center to the midpoint of an
-  edge of the icosahedron, with the vertices corners of the sphere as the vertices of the icosahedron. sigma[v]
-  is the vertex at the mirror image of the position of v. Every sigma is asserted to be an involution and an
-  automorphism of the graph.
+  edge of the icosahedron, with the vertices corners of the sphere as the vertices of the icosahedron.
+  sigma[v] is the vertex at the mirror image of the position of v. Every sigma is asserted to be an involution
+  and an automorphism of the graph.
   '''
   tree = cKDTree(X)
   E = {tuple(e) for e in edges.tolist()}
@@ -241,7 +241,8 @@ def front_cells(xyz, zmin=0.02):
   '''The cells of the vertices with z > zmin seen along the z axis, and the indices of the vertices.
 
   xyz are the positions of the vertices of a sphere. The cell of a vertex is the polygon of the centers of the
-  triangles at the vertex, projected to the plane z = 0. The last corner of a cell with five corners is repeated.
+  triangles at the vertex, projected to the plane z = 0. The last corner of a cell with five corners is
+  repeated.
   '''
   tri = ConvexHull(xyz).simplices
   center = xyz[tri].mean(1)

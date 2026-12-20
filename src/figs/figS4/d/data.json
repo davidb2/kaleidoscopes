@@ -1,0 +1,28 @@
+{
+ "group": "$D_4$",
+ "graph": "$\\mathbb{Z}^4$",
+ "neighbors": 8,
+ "t": 128,
+ "b": "55/42",
+ "interval": [
+  "9/7",
+  "4/3"
+ ],
+ "interval_tex": [
+  "1.\\overline{285714}",
+  "1.\\overline{3}"
+ ],
+ "u": [
+  1,
+  0,
+  0,
+  0
+ ],
+ "v": [
+  0,
+  1,
+  0,
+  0
+ ],
+ "representatives": 1135584
+}
