@@ -302,7 +302,7 @@ theorem mean_asym_le_det (hnt : ∀ (s : V → Strat) (x : V), NoTieAt G w b s x
     (sum_Pdiff_le_dev G (β := β) (w := w) (b := b) tie s0 R Vb hV t)
     (inv_nonneg.mpr hRpos'.le)
 
-/-- Theorem 3 on a finite graph, with the hypothesis `0 < δ` of the Letter in place of the
+/-- Theorem 3 on a finite graph, with the hypothesis `0 < δ` of Corollary 4 in place of the
 hypothesis of no ties. -/
 theorem mean_asym_le_det_of_gap {δ : ℝ} {Δ : ℕ} (hΔ : ∀ y, G.degree y ≤ Δ)
     (hδ : ∀ i j : ℕ, i ≤ Δ → j ≤ Δ → δ ≤ |w + (i : ℝ) - b * (j : ℝ)|) (hpos : 0 < δ)
