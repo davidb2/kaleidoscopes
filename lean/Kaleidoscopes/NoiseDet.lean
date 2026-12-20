@@ -222,16 +222,16 @@ variable {H : Type*} [Group H] [MulAction H V]
 open Classical in
 /-- The mean asymmetry is at most the mean fraction of the individuals of `R` with a strategy other
 than the strategy in the deterministic trajectory. -/
-theorem mean_asym_le_sum_Pdiff (hnt : ∀ (s : V → Strat) (x : V), NoTieAt G w b s x)
-    (hH : ∀ (g : H) (x y : V), G.Adj (g • x) (g • y) ↔ G.Adj x y)
+theorem mean_asym_le_sum_Pdiff (hH : ∀ (g : H) (x y : V), G.Adj (g • x) (g • y) ↔ G.Adj x y)
     (tie : TieRule V) (s0 : V → Strat) (hs0 : IsInvariant H s0)
+    (hnt : ∀ (τ : ℕ) (x : V), NoTieAt G w b ((step G w b tie)^[τ] s0) x)
     (T R : Finset V) (hT2 : ∀ x ∈ T, ∀ x' ∈ T, x' ∈ MulAction.orbit H x → x' = x)
     (hR : ∀ (g : H) (x : V), x ∈ R → g • x ∈ R) (hRpos : 0 < R.card) (t : ℕ) :
     ∑ s, dist G β w b s0 t s * asym H T R s
       ≤ (∑ y ∈ R, Pdiff G β w b s0 t ((step G w b tie)^[t] s0) {y}) / (R.card : ℝ) := by
   have hRpos' : (0 : ℝ) < (R.card : ℝ) := by exact_mod_cast hRpos
   have hd : IsInvariant H ((step G w b tie)^[t] s0) :=
-    invariant_iterate hH w b tie s0 hs0 (fun τ x => hnt _ x) t
+    invariant_iterate hH w b tie s0 hs0 hnt t
   have hpoint : ∀ s : V → Strat, asym H T R s
       ≤ (∑ y ∈ R, if s y ≠ (step G w b tie)^[t] s0 y then (1 : ℝ) else 0) / (R.card : ℝ) := by
     intro s
@@ -285,10 +285,11 @@ theorem mean_asym_le_sum_Pdiff (hnt : ∀ (s : V → Strat) (x : V), NoTieAt G w
 
 /-- **Theorem 3 on a finite graph.** The mean over the distribution of the state of generation `t`
 of the asymmetry is at most `(1/|R|) ∑_{u<t} μ_u Vb (2 (t-1-u))`, with `μ_u` the sum over the
-individuals `x` of `devProb` in the deterministic state of generation `u`. -/
-theorem mean_asym_le_det (hnt : ∀ (s : V → Strat) (x : V), NoTieAt G w b s x)
-    (hH : ∀ (g : H) (x y : V), G.Adj (g • x) (g • y) ↔ G.Adj x y)
+individuals `x` of `devProb` in the deterministic state of generation `u`. The hypothesis `hnt` is
+the absence of ties in every state of the deterministic trajectory. -/
+theorem mean_asym_le_det (hH : ∀ (g : H) (x y : V), G.Adj (g • x) (g • y) ↔ G.Adj x y)
     (tie : TieRule V) (s0 : V → Strat) (hs0 : IsInvariant H s0)
+    (hnt : ∀ (τ : ℕ) (x : V), NoTieAt G w b ((step G w b tie)^[τ] s0) x)
     (T R : Finset V) (hT2 : ∀ x ∈ T, ∀ x' ∈ T, x' ∈ MulAction.orbit H x → x' = x)
     (hR : ∀ (g : H) (x : V), x ∈ R → g • x ∈ R) (hRpos : 0 < R.card)
     (Vb : ℕ → ℕ) (hV : ∀ (x : V) (r : ℕ), (ball G {x} r).card ≤ Vb r) (t : ℕ) :
@@ -296,14 +297,14 @@ theorem mean_asym_le_det (hnt : ∀ (s : V → Strat) (x : V), NoTieAt G w b s x
       ≤ (∑ u ∈ Finset.range t, (∑ x, devProb G β w b tie ((step G w b tie)^[u] s0) x)
             * (Vb (2 * (t - 1 - u)) : ℝ)) / (R.card : ℝ) := by
   have hRpos' : (0 : ℝ) < (R.card : ℝ) := by exact_mod_cast hRpos
-  refine (mean_asym_le_sum_Pdiff G (β := β) hnt hH tie s0 hs0 T R hT2 hR hRpos t).trans ?_
+  refine (mean_asym_le_sum_Pdiff G (β := β) hH tie s0 hs0 hnt T R hT2 hR hRpos t).trans ?_
   rw [div_eq_mul_inv, div_eq_mul_inv]
   exact mul_le_mul_of_nonneg_right
     (sum_Pdiff_le_dev G (β := β) (w := w) (b := b) tie s0 R Vb hV t)
     (inv_nonneg.mpr hRpos'.le)
 
 /-- Theorem 3 on a finite graph, with the hypothesis `0 < δ` of Corollary 4 in place of the
-hypothesis of no ties. -/
+hypothesis of no ties in the deterministic trajectory. -/
 theorem mean_asym_le_det_of_gap {δ : ℝ} {Δ : ℕ} (hΔ : ∀ y, G.degree y ≤ Δ)
     (hδ : ∀ i j : ℕ, i ≤ Δ → j ≤ Δ → δ ≤ |w + (i : ℝ) - b * (j : ℝ)|) (hpos : 0 < δ)
     (hH : ∀ (g : H) (x y : V), G.Adj (g • x) (g • y) ↔ G.Adj x y)
@@ -314,7 +315,8 @@ theorem mean_asym_le_det_of_gap {δ : ℝ} {Δ : ℕ} (hΔ : ∀ y, G.degree y �
     ∑ s, dist G β w b s0 t s * asym H T R s
       ≤ (∑ u ∈ Finset.range t, (∑ x, devProb G β w b tie ((step G w b tie)^[u] s0) x)
             * (Vb (2 * (t - 1 - u)) : ℝ)) / (R.card : ℝ) :=
-  mean_asym_le_det G (β := β) (noTie_of_gap G hΔ hδ hpos) hH tie s0 hs0 T R hT2 hR hRpos Vb hV t
+  mean_asym_le_det G (β := β) hH tie s0 hs0 (fun _ x => noTie_of_gap G hΔ hδ hpos _ x) T R hT2 hR hRpos
+    Vb hV t
 
 end Det
 
