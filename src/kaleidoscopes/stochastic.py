@@ -165,6 +165,6 @@ def corollary4_bound(b, beta, T, w=1):
 
 
 def lifetime(curve, eps):
-  '''The first generation t with curve[t] > eps, or None when curve[t] <= eps for every t.'''
+  '''The eps-lifetime, the first generation t with curve[t] > eps, or None when curve[t] <= eps for every t.'''
   hit = np.nonzero(np.asarray(curve) > eps)[0]
   return int(hit[0]) if len(hit) else None

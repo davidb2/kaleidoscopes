@@ -93,7 +93,7 @@ statement or by a `ValueError` in the module of the last column.
 | The state $s_3$ for b = 1.9 has 41 defectors and asymmetry 0. The example of Fig. 3a has asymmetry α = 3/49. | Fig. 3a | `make/fig3.py` |
 | For b = 1.9, every β of Fig. 3e, and t ≤ 192, the bound of Theorem 3 is at most the bound of Corollary 4. The simulated mean asymmetry is at most the bound of Theorem 3 plus 4 standard errors. | Theorem 3, Corollary 4 | `make/fig3.py` |
 | On the square lattice, Δ = 8 and V(r) = $(2r+1)^2$. The right side of Corollary 4 is at most $(128/3)\,t^3 e^{-\beta\delta}$. For w = 1 and 1.8 < b < 2, δ = min{2 − b, 5b − 9}, with δ = 1/10 at b = 1.9. | Corollary 4, Lemma S15 | `make/text/corollary4_square.py` |
-| In Fig. 3c, the mean asymmetry in the last 128 generations is between 0.22 and 0.30. In Fig. 3d, the mean asymmetry remains below 0.11. In Fig. 3e, each simulated lifetime is between 0.1 and 10 times the lifetime from the bound of Theorem 3. | Fig. 3 | `make/fig3.py` |
+| In Fig. 3c, the mean asymmetry in the last 128 generations is between 0.22 and 0.30. In Fig. 3d, the mean asymmetry remains below 0.11. In Fig. 3e, each simulated 0.05-lifetime is between 0.1 and 10 times the 0.05-lifetime from the bound of Theorem 3. | Fig. 3 | `make/fig3.py` |
 
 The results of the modules in `make/text` and of the claims of Fig. 3 are stored in `src/numbers`. The first ties
 of the deterministic rule at the comparison values inside the stated ranges of the plane graphs are stored in
@@ -126,7 +126,7 @@ of the deterministic rule at the comparison values inside the stated ranges of t
 | $\Delta$, $V(r)$ | `stochastic.DELTA`, `stochastic.V` | largest number of neighbors, number of individuals within distance $r$ |
 | $\delta$ | `stochastic.delta` | smallest value of $\lvert w + i - bj \rvert$ |
 | $\varepsilon$ | `EPS` in `make/fig3.py` | threshold of the mean asymmetry, 0.05 |
-| lifetime | `stochastic.lifetime` | first generation with a mean asymmetry above $\varepsilon$ |
+| $\varepsilon$-lifetime | `stochastic.lifetime` | first generation with a mean asymmetry above $\varepsilon$ |
 
 ## License
 

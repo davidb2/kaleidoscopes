@@ -2,8 +2,8 @@
 
 Panel a has the state s_3 of the deterministic trajectory for b = 1.9 on R_3 and the three individuals with a
 changed strategy in the example. Panel b has four trajectories of the stochastic rule at t = 64, each with the
-seed 0. Panels c and d have the mean asymmetry of 200 trajectories for t <= 512. Panel e has the lifetime of the
-0.05-approximate kaleidoscope for b = 1.9, from the simulated mean asymmetry and from the bound of Theorem 3.
+seed 0. Panels c and d have the mean asymmetry of 200 trajectories for t <= 512. Panel e has the 0.05-lifetime
+for b = 1.9, from the simulated mean asymmetry and from the bound of Theorem 3.
 Trajectory r for the values b and beta has the seed [numerator of b, denominator of b, beta, r].
 
 The claims of the caption and of the text about the simulations are written to numbers/fig3_claims.json. The
@@ -117,7 +117,7 @@ def panels_cd(res):
 
 
 def panel_e(res):
-  '''The lifetime from the simulated mean asymmetry and from the bound of Theorem 3, for b = 1.9.
+  '''The 0.05-lifetime from the simulated mean asymmetry and from the bound of Theorem 3, for b = 1.9.
 
   For t <= T_BOUND, the bound of Theorem 3 is at most the bound of Corollary 4 and at least the simulated mean
   minus four standard errors (asserted).
@@ -151,7 +151,7 @@ def claims(res, simulated, bounded):
 
   In panel c, the mean asymmetry for b = 1.9 in the last 128 generations is between 0.22 and 0.30. In panel d,
   the mean asymmetry for b = 2.3 remains below 0.11. For b = 2.3, defectors occupy most of R_t. The simulated
-  lifetime and the lifetime from Theorem 3 are of the same order of magnitude.
+  0.05-lifetime and the 0.05-lifetime from Theorem 3 are of the same order of magnitude.
   '''
   late = slice(T_CURVES - 127, T_CURVES + 1)
   out = {
