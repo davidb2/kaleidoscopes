@@ -1,0 +1,16 @@
+{
+ "N": 10242,
+ "orbits": 102,
+ "w": 1,
+ "b": "29/12",
+ "interval": [
+  "7/3",
+  "5/2"
+ ],
+ "interval_tex": [
+  "2.\\overline{3}",
+  "2.5"
+ ],
+ "period": 6,
+ "period_from": 23
+}

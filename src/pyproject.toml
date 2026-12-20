@@ -1,0 +1,20 @@
+[build-system]
+requires = ['setuptools>=64']
+build-backend = 'setuptools.build_meta'
+
+[project]
+name = 'kaleidoscopes'
+version = '1.0.0'
+description = 'Code for the paper Fractals and mirrors in evolutionary kaleidoscopes'
+requires-python = '>=3.11'
+dependencies = ['numpy', 'scipy', 'numba', 'matplotlib', 'pillow', 'jupyter', 'pytest']
+
+[tool.setuptools.packages.find]
+include = ['kaleidoscopes*']
+
+[tool.ruff]
+indent-width = 2
+line-length = 110
+
+[tool.ruff.format]
+quote-style = 'single'

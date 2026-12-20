@@ -1,0 +1,26 @@
+{
+ "group": "$A_3$",
+ "graph": "diamond graph",
+ "neighbors": 4,
+ "t": 64,
+ "b": "11/6",
+ "interval": [
+  "5/3",
+  "2"
+ ],
+ "interval_tex": [
+  "1.\\overline{6}",
+  "2"
+ ],
+ "u": [
+  2,
+  2,
+  0
+ ],
+ "v": [
+  2,
+  -2,
+  0
+ ],
+ "representatives": 10124
+}
