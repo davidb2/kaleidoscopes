@@ -7,7 +7,7 @@ every b with 1.8 < b < 2, and delta = 1/10 for b = 1.9. The results are written 
 '''
 
 from fractions import Fraction
-from itertools import combinations
+from itertools import combinations, pairwise
 
 from kaleidoscopes import data
 from kaleidoscopes.stochastic import DELTA, SHIFTS, V, delta
@@ -51,10 +51,11 @@ def main():
   assert all(16 * t**3 - 12 * t**2 - t <= 16 * t**3 for t in range(10**4))
   assert DELTA * Fraction(16, 3) == Fraction(128, 3)
   # The point 11/6 with 2 - b = 5 b - 9 is a breakpoint, so min{2 - b, 5 b - 9} is linear between two breakpoints.
-  # Two linear functions with equal values at both ends and at the middle of a segment are equal on the segment.
+  # Two linear functions with equal values at the two ends of a segment are equal on the segment. We check the
+  # middle of every segment as well.
   pts = breakpoints(LO, HI)
   assert Fraction(11, 6) in pts
-  tests = pts + [(p + q) / 2 for p, q in zip(pts, pts[1:])]
+  tests = pts + [(p + q) / 2 for p, q in pairwise(pts)]
   assert all(delta(b) == min(2 - b, 5 * b - 9) for b in tests)
   assert all(delta(b) > 0 for b in tests if LO < b < HI)
   assert delta(Fraction(19, 10)) == Fraction(1, 10)

@@ -13,7 +13,7 @@ the origin. The window of the trajectory is the square [-(T + 2), T + 2]^2 with 
 generation, we draw the uniform variables of the whole window. In generation t, every defector of the previous
 state is in R_{t-1} = [-(t - 1), t - 1]^2. An individual outside R_t has only cooperators in the closed
 neighborhood and adopts C. The choice of an individual of R_t depends only on the strategies of R_{t+2}. We
-therefore compute generation t on the square R_{t+2} as a torus, and the trajectory equals the trajectory on Z^2.
+therefore compute generation t on the square R_{t+2} as a torus. The trajectory equals the trajectory on Z^2.
 '''
 
 from fractions import Fraction
@@ -112,7 +112,7 @@ def asymmetry(C, t):
 
 
 def adoption_probability(P, N, S, beta):
-  '''Probability q_s(x, S(x)) that individual x adopts the strategy S(x), for every individual x.
+  '''Probability q_s(x, S(x)) of the adoption of the strategy S(x) by individual x, for every individual x.
 
   P and N are the arrays of closed_neighborhood for the state s. The exponentials are taken relative to the
   highest payoff of the closed neighborhood.

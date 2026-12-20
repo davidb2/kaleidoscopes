@@ -7,7 +7,7 @@ seed 0. Panels c and d have the mean asymmetry of 200 trajectories for t <= 512.
 Trajectory r for the values b and beta has the seed [numerator of b, denominator of b, beta, r].
 
 The claims of the caption and of the text about the simulations are written to numbers/fig3_claims.json. The
-3000 trajectories need about 150 core-hours. We run the trajectories in parallel on every available core.
+3000 trajectories need about 35 core-hours. We compute the trajectories in parallel on every available core.
 '''
 
 import os
@@ -44,13 +44,13 @@ EPS = 0.05
 
 
 def workers():
-  '''Number of cores available to this process.'''
+  '''Number of cores available to the current process.'''
   return len(os.sched_getaffinity(0)) if hasattr(os, 'sched_getaffinity') else os.cpu_count()
 
 
 def panel_a():
   '''The symmetric state s_3 on R_3, and the example with three changed strategies and the asymmetry 3/49.'''
-  c = 6
+  c = 6  # index of the origin in the window of square_trajectory for T = 3
   s3 = square_trajectory([(0, 0)], B1, 3)[3][c - 3 : c + 4, c - 3 : c + 4]
   example = s3.copy()
   for x, y in EXAMPLE:
@@ -85,16 +85,16 @@ def series(b, beta, T, r):
   return out
 
 
-def simulate(runs):
+def simulate(cases):
   '''Mean asymmetry, standard error of the mean asymmetry, and mean fraction of defectors, for every (b, beta).
 
-  runs is a list of triples (b, beta, T). Each entry has TRAJECTORIES trajectories of T generations.
+  cases is a list of triples (b, beta, T). Each case has TRAJECTORIES trajectories of T generations.
   '''
-  tasks = [(b, beta, T, r) for b, beta, T in runs for r in range(TRAJECTORIES)]
+  tasks = [(b, beta, T, r) for b, beta, T in cases for r in range(TRAJECTORIES)]
   with ProcessPoolExecutor(workers()) as ex:
     out = list(ex.map(series, *zip(*tasks)))
   res = {}
-  for i, (b, beta, _) in enumerate(runs):
+  for i, (b, beta, _) in enumerate(cases):
     X = np.array(out[i * TRAJECTORIES : (i + 1) * TRAJECTORIES])
     res[b, beta] = X[:, 0].mean(0), X[:, 0].std(0, ddof=1) / np.sqrt(TRAJECTORIES), X[:, 1].mean(0)
   return res
@@ -118,8 +118,8 @@ def panels_cd(res):
 def panel_e(res):
   '''The lifetime from the simulated mean asymmetry and from the bound of Theorem 3, for b = 1.9.
 
-  Every bound of Theorem 3 is at most the bound of Corollary 4, and at least the simulated mean minus four
-  standard errors, for t <= T_BOUND.
+  For t <= T_BOUND, the bound of Theorem 3 is at most the bound of Corollary 4 and at least the simulated mean
+  minus four standard errors (asserted).
   '''
   mu = deviation_means(B1, LIFETIME_BETAS, T_BOUND)
   simulated, bounded = [], []
@@ -146,11 +146,11 @@ def panel_e(res):
 
 
 def claims(res, simulated, bounded):
-  '''Values behind the claims of the caption and of the text about the simulations.
+  '''Values behind four claims about the simulations, with an assertion for each claim.
 
-  Panel c, the mean asymmetry for b = 1.9 in the last 128 generations is between 0.22 and 0.30. Panel d, the
-  mean asymmetry for b = 2.3 remains below 0.11. Text, for b = 2.3 defectors occupy most of R_t. Text, the
-  simulated lifetime and the lifetime from Theorem 3 are of the same order of magnitude.
+  In panel c, the mean asymmetry for b = 1.9 in the last 128 generations is between 0.22 and 0.30. In panel d,
+  the mean asymmetry for b = 2.3 remains below 0.11. For b = 2.3, defectors occupy most of R_t. The simulated
+  lifetime and the lifetime from Theorem 3 are of the same order of magnitude.
   '''
   late = slice(T_CURVES - 127, T_CURVES + 1)
   out = {
@@ -175,9 +175,9 @@ def main():
   t0 = time.time()
   panel_a()
   panel_b()
-  runs = [(b, beta, T_CURVES) for b in CURVES for beta in CURVES[b]]
-  runs += [(B1, beta, T_LIFETIME) for beta in LIFETIME_BETAS if beta not in CURVES[B1]]
-  res = simulate(runs)
+  cases = [(b, beta, T_CURVES) for b in CURVES for beta in CURVES[b]]
+  cases += [(B1, beta, T_LIFETIME) for beta in LIFETIME_BETAS if beta not in CURVES[B1]]
+  res = simulate(cases)
   panels_cd(res)
   simulated, bounded = panel_e(res)
   claims(res, simulated, bounded)
