@@ -39,8 +39,6 @@ Each figure notebook places the panels at the final positions and adds the panel
 | S3 | `src/figs/figS3` | `python -m kaleidoscopes.make.figS3` | The group $H_3$ on the icosahedron |
 | S4 | `src/figs/figS4` | `python -m kaleidoscopes.make.figS4` | Planes through kaleidoscopes of lattices in three and four dimensions |
 
-The notebooks of Fig. 3 are being added.
-
 ## Running
 
 ```
