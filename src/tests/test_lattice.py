@@ -6,14 +6,17 @@ from itertools import product
 import numpy as np
 import pytest
 
+from kaleidoscopes import graphs as G
 from kaleidoscopes.front import blocks, front, front_power, front_row, theorem_interval
 from kaleidoscopes.lattice import (
   comparison_values,
   defector_count,
   orthant_trajectory,
   square_trajectory,
+  triangular_trajectory,
   unfold,
 )
+from kaleidoscopes.tilings import triangular12_neighbors
 
 
 def test_front_small_t():
@@ -102,3 +105,29 @@ def test_level_t_on_the_cube():
   for t, C in orthant_trajectory(3, Fraction(271, 170), 32):
     if t:
       assert np.array_equal(unfold(~C[..., t]), front_power(t, t + 1, 2))
+
+
+def test_triangular_lattice_against_the_graph_rule():
+  '''The array rule on the triangular lattice with twelve neighbors equals the rule on the graph of the lattice.
+
+  The initial defectors are the three corners of one triangle, as in Fig. S1b. The graph has a margin of four
+  points around the window of the array, so every individual within two points of a defector has twelve neighbors.
+  Every state is invariant under the reflection (i, j) -> (j, i) and the rotation (i, j) -> (1 - i - j, i).
+  '''
+  b, w, T = Fraction(181, 84), 3, 12
+  traj = triangular_trajectory([(0, 0), (1, 0), (0, 1)], b, T, w)
+  c = (traj[0].shape[0] - 1) // 2
+  m = c + 4
+  pts = [(i, j) for i in range(-m, m + 1) for j in range(-m, m + 1)]
+  idx = {p: k for k, p in enumerate(pts)}
+  g = G.from_sets([{idx[q] for q in triangular12_neighbors(p) if q in idx} for p in pts])
+  inner = (slice(4, 4 + 2 * c + 1), slice(4, 4 + 2 * c + 1))
+  C = np.pad(traj[0], 4, constant_values=True).ravel()
+  for t in range(1, T + 1):
+    C = G.step(C, g, b, w)
+    A = C.reshape(2 * m + 1, 2 * m + 1)
+    assert np.array_equal(A[inner], traj[t]) and A.sum() - A[inner].sum() == A.size - A[inner].size
+    assert np.array_equal(traj[t], traj[t].T)
+    i, j = np.nonzero(~traj[t])
+    assert (~traj[t][c + 1 - (i - c) - (j - c), i]).all()
+

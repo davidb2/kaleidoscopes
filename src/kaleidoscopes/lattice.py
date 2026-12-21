@@ -1,4 +1,5 @@
-'''The deterministic rule on the square lattice Z^2 and on the lattice Z^d, in exact integer arithmetic.
+'''The deterministic rule on the square lattice Z^2, on the lattice Z^d, and on the triangular lattice, in exact
+integer arithmetic.
 
 A cooperator with k cooperating neighbors earns w + k. A defector with k cooperating neighbors earns b k. In
 every generation, every individual adopts the strategy of the highest earner in the closed neighborhood. The
@@ -56,6 +57,57 @@ def square_trajectory(defectors, b, T, w=1):
   for _ in range(T):
     C = step(C, b, w)
     assert C[0].all() and C[-1].all() and C[:, 0].all() and C[:, -1].all()
+    out.append(C)
+  return out
+
+
+TRIANGULAR12 = ((1, 0), (0, 1), (-1, 1), (-1, 0), (0, -1), (1, -1), (1, 1), (-1, 2), (-2, 1), (-1, -1), (1, -2), (2, -1))
+
+
+def triangular_step(C, b, w=1, offsets=TRIANGULAR12):
+  '''One generation of the rule on a window of the triangular lattice surrounded by cooperators.
+
+  Array entry [c + i, c + j] is the individual at the point i + j e^{i pi/3}. The neighbors of the point (i, j)
+  are the points (i + a, j + e) for the offsets (a, e). The default offsets are the 12 nearest points. A
+  ValueError is raised when the best cooperator and the best defector of a closed neighborhood earn the same
+  payoff.
+  '''
+  b, w = Fraction(b), Fraction(w)
+  L = lcm(b.denominator, w.denominator)
+  bL, wL = int(b * L), int(w * L)
+  r = max(max(abs(a), abs(e)) for a, e in offsets)
+  H, W = C.shape
+  shifts = [(0, 0)] + list(offsets)
+
+  def shifted(P):
+    return [P[r + a : r + a + H, r + e : r + e + W] for a, e in shifts]
+
+  k = sum(shifted(np.pad(C, r, constant_values=True).astype(np.int64))[1:])
+  pay = np.where(C, wL + L * k, bL * k)
+  best_c = np.max(shifted(np.pad(np.where(C, pay, -1), r, constant_values=wL + len(offsets) * L)), 0)
+  best_d = np.max(shifted(np.pad(np.where(C, -1, pay), r, constant_values=-1)), 0)
+  if (best_c == best_d).any():
+    raise ValueError(f'tie between a cooperator and a defector at b = {b}, w = {w}')
+  return best_c > best_d
+
+
+def triangular_trajectory(defectors, b, T, w=1, offsets=TRIANGULAR12):
+  '''The deterministic trajectory on the triangular lattice from the initial defectors at the points (i, j).
+
+  The value is the list of the boolean cooperator arrays of generations 0 to T. Array entry [c + i, c + j] is the
+  individual at i + j e^{i pi/3}, for |i| <= c and |j| <= c with c = r T + 3. The number r is the largest
+  coordinate of an offset in absolute value. The window is large enough when no defector comes within r of the
+  edge of the window. The condition on the edge is asserted.
+  '''
+  r = max(max(abs(a), abs(e)) for a, e in offsets)
+  c = r * T + 3
+  C = np.ones((2 * c + 1, 2 * c + 1), bool)
+  for i, j in defectors:
+    C[c + i, c + j] = False
+  out = [C]
+  for _ in range(T):
+    C = triangular_step(C, b, w, offsets)
+    assert C[:r].all() and C[-r:].all() and C[:, :r].all() and C[:, -r:].all()
     out.append(C)
   return out
 
